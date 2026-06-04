@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashi Self Study Hall And Library | Jakhanian</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary-blue: #003366; /* Deep Royal Blue */
+            --accent-blue: #0056b3;  /* Lighter Blue for buttons */
+            --light-blue: #e6f0fa;    /* Very light blue background */
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #004494;
+            transform: translateY(-2px);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #001f3f 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- AMENITIES SECTION --- */
+        .amenities {
+            padding: 80px 0;
+            background-color: var(--light-blue);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .amenity-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .amenity-card i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .amenity-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        /* --- TIMING & PRICING --- */
+        .timing-pricing {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .pricing-table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        th, td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* --- ENQUIRY FORM --- */
+        .enquiry {
+            padding: 80px 0;
+            background: var(--light-blue);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-blue);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col i {
+            margin-right: 10px;
+            color: var(--accent-blue);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .navbar { flex-direction: column; height: auto; padding: 15px; }
+            .nav-links { margin-top: 15px; }
+            .hero { clip-path: none; padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">Kashi <span>Library</span></div>
+                <nav class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#amenities">Amenities</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome to Kashi Self Study Hall & Library</h1>
+            <p>A perfect, quiet, and fully air-conditioned environment for competitive exam preparation (NEET, JEE, UPSC, Board Exams).</p>
+            <a href="#enquiry" class="btn btn-primary">Book Your Seat</a>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities" id="amenities">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">We provide the best infrastructure for focused studying.</p>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <i class="fa-regular fa-snowflake"></i>
+                    <h3>Fully Air-Conditioned</h3>
+                    <p>Stay cool and focused in our centrally AC rooms.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fa-solid fa-wifi"></i>
+                    <h3>High-Speed Wi-Fi</h3>
+                    <p>Uninterrupted super-fast internet for online classes.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fa-solid fa-chair"></i>
+                    <h3>Ergonomic Chairs</h3>
+                    <p>Comfortable furniture designed for long study hours.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fa-solid fa-user"></i>
+                    <h3>Personal Cabin</h3>
+                    <p>Private pods with charging sockets for every student.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3>RO Drinking Water</h3>
+                    <p>Pure and safe drinking water available 24/7.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fa-solid fa-video"></i>
+                    <h3>24/7 CCTV Surveillance</h3>
+                    <p>Fully secure campus with constant monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shift & Pricing Section -->
+    <section class="timing-pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Shift & Pricing Details</h2>
+            <p class="section-subtitle">Choose a plan that fits your schedule.</p>
+
+            <div class="pricing-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Shift Type</th>
+                            <th>Timing</th>
+                            <th>Monthly Fee</th>
+                        </tr
